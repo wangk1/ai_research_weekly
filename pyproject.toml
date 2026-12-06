@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-research-weekly"
+version = "0.1.0"
+description = "Minimal Gemini-powered agent that discovers, ranks, records, and renders a weekly AI research HTML newsletter."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=3.5.0",
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+ai-research-weekly = "ai_research_weekly.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
